@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EndoSense | الدعم ونمط الحياة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        .lifestyle-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid #F3E8FF;
+            box-shadow: var(--shadow-sm, 0 4px 12px rgba(0,0,0,0.05));
+            transition: all 0.3s ease;
+        }
+        .lifestyle-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(156, 56, 102, 0.1);
+        }
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: #FAF5FF;
+            color: var(--primary, #9C3866);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-spa"></i> EndoSense
+    </a>
+    
+    <button class="menu-toggle" id="mobile-menu-btn" type="button" aria-label="القائمة">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="symptoms.html">الأعراض</a></li>
+        <li><a href="lifestyle.html" class="active">الدعم ونمط الحياة</a></li>
+        <li><a href="myth.html">خرافة أم حقيقة</a></li>
+        <li><a href="quiz.html">اختبري معلوماتك</a></li>
+        <li><a href="resources.html">المصادر والأسئلة الشائعة</a></li>
+    </ul>
+</nav>
+
+<main style="max-width: 1000px; margin: 0 auto; padding: 1rem;">
+    <section style="text-align: center; margin-bottom: 3rem;">
+        <span style="background: var(--secondary, #F4E2ED); color: var(--primary-hover, #7B2850); font-weight: 800; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem;">
+            🌱 جودة الحياة والتأقلم
+        </span>
+        <h1 style="color: var(--primary, #9C3866); font-size: 2.2rem; margin-bottom: 0.8rem;">الدعم ونمط الحياة</h1>
+        <p style="color: var(--text-muted, #7D5A6C); font-size: 1.05rem; max-width: 650px; margin: 0 auto;">
+            إرشادات ونصائح مثبتة للمساعدة في التخفيف من حدة الأعراض وتحسين الصحة النفسية والجسدية اليومية.
+        </p>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 3rem;">
+        
+        <div class="lifestyle-card">
+            <div class="icon-box"><i class="fa-solid fa-bowl-food"></i></div>
+            <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.8rem;">التغذية المضادة للالتهابات</h3>
+            <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7;">
+                التركيز على الأطعمة الغنية بالأوميغا 3، والخضروات الورقية، والأغذية الكاملة، مع التقليل من السكريات والأطعمة المصنعة للحفاظ على هدوء الجهاز الهضمي والحد من الالتهابات.
+            </p>
+        </div>
+
+        <div class="lifestyle-card">
+            <div class="icon-box"><i class="fa-solid fa-person-walking"></i></div>
+            <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.8rem;">النشاط البدني الخفيف</h3>
+            <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7;">
+                ممارسة الرياضات خفيفة الشدة مثل اليوجا، المشي، وتارين الإطالة، مما يساعد في تحسين الدورة الدموية وتخفيف شد العضلات في منطقة الحوض.
+            </p>
+        </div>
+
+        <div class="lifestyle-card">
+            <div class="icon-box"><i class="fa-solid fa-brain"></i></div>
+            <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.8rem;">الصحة النفسية وإدارة الإجهاد</h3>
+            <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7;">
+                تقنيات التنفس العميق والـ Mindfulness تساعد في الحد من التوتر الذي يرفع من حدة الشعور بالألم، بالإضافة لأهمية الحصول على الدعم النفسي عند الحاجة.
+            </p>
+        </div>
+
+        <div class="lifestyle-card">
+            <div class="icon-box"><i class="fa-solid fa-hot-tub-person"></i></div>
+            <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.8rem;">العلاج بالحرارة والراخاء</h3>
+            <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7;">
+                استخدام الكمادات الدافئة على منطقة أسفل البطن أو الظهر يساعد في استرخاء عضلات الرحم وتخفيف حدة التقلصات المؤلمة.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- نصيحة للتواصل مع الطبيب -->
+    <div style="background: #FAF5FF; border: 1px solid #F3E8FF; border-radius: 20px; padding: 2rem; text-align: center;">
+        <h3 style="color: var(--primary, #9C3866); margin-bottom: 0.5rem;"><i class="fa-solid fa-user-doctor"></i> استشيري فريقك الطبي</h3>
+        <p style="color: var(--text-muted, #7D5A6C); max-width: 600px; margin: 0 auto; font-size: 0.95rem; line-height: 1.6;">
+            تذكر دائمًا أن تعديلات نمط الحياة هي أداة مساعدة ومكملة وليست بديلاً عن الخطط العلاجية الموصى بها من قِبل الطبيب المختص.
+        </p>
+    </div>
+</main>
+
+<footer style="margin-top: 4rem; text-align: center; padding: 2rem 0; border-top: 1px solid #E5E7EB;">
+    <p>جميع الحقوق محفوظة &copy; 2026 - مشروع EndoSense</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('nav-menu');
+        if (btn && menu) {
+            btn.onclick = function(e) {
+                e.stopPropagation();
+                menu.classList.toggle('open');
+                btn.innerHTML = menu.classList.contains('open') ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+            };
+            document.onclick = function(e) {
+                if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.remove('open');
+                    btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            };
+        }
+    });
+</script>
+<script src="main.js"></script>
+</body>
+</html>

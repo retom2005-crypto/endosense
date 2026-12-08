@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EndoSense | الرئيسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        .hero-section {
+            padding: 3rem 1.5rem 4rem 1.5rem;
+            background: linear-gradient(180deg, #FAF5FF 0%, #FFFFFF 100%);
+            border-radius: 0 0 32px 32px;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap-reverse;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            text-align: right;
+        }
+
+        .hero-image-wrapper {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-img {
+            max-width: 100%;
+            height: auto;
+            max-height: 340px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(156, 56, 102, 0.12);
+            object-fit: cover;
+        }
+
+        .hero-badge {
+            background: var(--secondary, #F4E2ED);
+            color: var(--primary-hover, #7B2850);
+            font-weight: 800;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-title {
+            color: var(--primary, #9C3866);
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .hero-desc {
+            color: var(--text-muted, #7D5A6C);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary, #9C3866);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(156, 56, 102, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover, #7B2850);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary, #9C3866);
+            border: 1px solid #F3E8FF;
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #FAF5FF;
+            transform: translateY(-2px);
+        }
+
+        /* كروت التوعية بالمرض */
+        .info-card {
+            background: white;
+            border: 1px solid #F3E8FF;
+            border-radius: 20px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            text-align: right;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(156, 56, 102, 0.08);
+            border-color: #E9D5FF;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #FAF5FF;
+            color: var(--primary, #9C3866);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            color: #3A1F2D;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+        }
+
+        .info-card p {
+            color: #4B5563;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* كروت الأقسام */
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid #F3E8FF;
+            box-shadow: var(--shadow-sm, 0 4px 12px rgba(0,0,0,0.05));
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(156, 56, 102, 0.08);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            background: #FAF5FF;
+            color: var(--primary, #9C3866);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-spa"></i> EndoSense
+    </a>
+    
+    <button class="menu-toggle" id="mobile-menu-btn" type="button" aria-label="القائمة">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html" class="active">الرئيسية</a></li>
+        <li><a href="symptoms.html">الأعراض</a></li>
+        <li><a href="lifestyle.html">الدعم ونمط الحياة</a></li>
+        <li><a href="myth.html">خرافة أم حقيقة</a></li>
+        <li><a href="quiz.html">اختبري معلوماتك</a></li>
+        <li><a href="resources.html">المصادر والأسئلة الشائعة</a></li>
+    </ul>
+</nav>
+
+<main>
+    <!-- واجهة الصفحة الهيرو مع الصورة -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">🌸 منصتكِ التوعوية الشاملة</span>
+                <h1 class="hero-title">رحلتكِ نحو فهم أفضل لبطانة الرحم المهاجرة</h1>
+                <p class="hero-desc">
+                    نقدم لكِ مساحة آمنة وموثوقة تجمع بين الدعم المعرفي الطبي، تقييم الأعراض، وإرشادات نمط الحياة لتحسين جودة حياتكِ اليومية.
+                </p>
+                
+            </div>
+            
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=600&auto=format&fit=crop" alt="EndoSense Awareness" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم بطاقات التعريف بالمرض (الأسئلة والشروحات) -->
+    <section style="max-width: 1100px; margin: 0 auto 4rem auto; padding: 0 1.5rem;">
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+            <h2 style="color: var(--primary, #9C3866); font-size: 1.8rem; margin-bottom: 0.5rem;">حقائق هامة عن بطانة الرحم المهاجرة</h2>
+            <p style="color: var(--text-muted, #7D5A6C); font-size: 1rem; max-width: 650px; margin: 0 auto;">
+                كل ما تحتاجين معرفته حول الطبيعة الطبية للمرض والأثر الناجم عنه.
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            
+            <!-- كارد 1 -->
+            <div class="info-card">
+                <div>
+                    <div class="info-icon"><i class="fa-solid fa-circle-question"></i></div>
+                    <h3>ما هي؟</h3>
+                    <p>بطانة الرحم المهاجرة هي حالة مزمنة ينمو فيها نسيج مشابه لبطانة الرحم خارج الرحم، مما قد يسبب الالتهاب والألم.</p>
+                </div>
+            </div>
+
+            <!-- كارد 2 -->
+            <div class="info-card">
+                <div>
+                    <div class="info-icon"><i class="fa-solid fa-notes-medical"></i></div>
+                    <h3>ماذا يحدث؟</h3>
+                    <p>قد تؤدي هذه الأنسجة إلى التهاب، ألم، التصاقات وتكوّن نسيج ندبي، وقد تؤثر على المبايض أو الأمعاء أو المثانة.</p>
+                </div>
+            </div>
+
+            <!-- كارد 3 -->
+            <div class="info-card">
+                <div>
+                    <div class="info-icon"><i class="fa-solid fa-venus"></i></div>
+                    <h3>من يمكن أن تُصاب بها؟</h3>
+                    <p>يمكن أن تصيب النساء والفتيات من بداية الدورة الشهرية وحتى سن انقطاع الطمث.</p>
+                </div>
+            </div>
+
+            <!-- كارد 4 -->
+            <div class="info-card">
+                <div>
+                    <div class="info-icon"><i class="fa-solid fa-heart-crack"></i></div>
+                    <h3>لماذا تهمنا؟</h3>
+                    <p>قد تؤثر على الحياة اليومية، الدراسة والعمل، العلاقات، الصحة النفسية والخصوبة، خاصة عند شدة الأعراض أو تأخر التشخيص.</p>
+                </div>
+            </div>
+
+            <!-- كارد 5 -->
+            <div class="info-card">
+                <div>
+                    <div class="info-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3>ما مدى شيوعها؟</h3>
+                    <p>تُصيب بطانة الرحم المهاجرة حوالي 10% من النساء في سن الإنجاب عالميًا، أي ما يقارب 190 مليون امرأة وفتاة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+</main>
+
+<footer style="margin-top: 4rem; text-align: center; padding: 2rem 0; border-top: 1px solid #E5E7EB;">
+    <p>جميع الحقوق محفوظة &copy; 2026 - مشروع EndoSense</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('nav-menu');
+        if (btn && menu) {
+            btn.onclick = function(e) {
+                e.stopPropagation();
+                menu.classList.toggle('open');
+                btn.innerHTML = menu.classList.contains('open') ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+            };
+            document.onclick = function(e) {
+                if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.remove('open');
+                    btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            };
+        }
+    });
+</script>
+<script src="main.js"></script>
+</body>
+</html>

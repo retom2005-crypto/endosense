@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EndoSense | خرافة أم حقيقة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        .myths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* حاوية البطاقة ثلاثية الأبعاد */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 320px;
+            perspective: 1000px;
+        }
+
+        /* الحاوية الداخلية التي تدور */
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: right;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        /* ينقلب الكرت فقط عند إضافة الكلاس flipped */
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* الوجه الأمامي والخلفي */
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* الوجه الأمامي (الخرافة) */
+        .flip-card-front {
+            background: white;
+            border: 1px solid #F3E8FF;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        /* الوجه الخلفي (الحقيقة باللون الأخضر) */
+        .flip-card-back {
+            background: #F0FDF4; /* خلفية خضراء فاتحة ناعمة */
+            transform: rotateY(180deg);
+            border: 1px solid #DCFCE7;
+            border-right: 6px solid #16A34A; /* شريط جانبي أخضر داكن */
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.08);
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            background: #FEE2E2;
+            color: #991B1B;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .myth-title {
+            color: #3A1F2D;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin: 1rem 0;
+        }
+
+        /* زر اكتشفي الحقيقة */
+        .discover-btn {
+            align-self: center;
+            color: #9C3866;
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #FAF5FF;
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid #F3E8FF;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .discover-btn:hover {
+            background: #9C3866;
+            color: white;
+        }
+
+        /* زر العودة في الوجه الأخضر */
+        .back-btn {
+            align-self: center;
+            color: #16A34A;
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: 1px solid #BBF7D0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #16A34A;
+            color: white;
+        }
+
+        .fact-title {
+            color: #15803D; /* أخضر غامق */
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fact-desc {
+            color: #166534; /* أخضر متوسط للقراءة */
+            font-size: 0.98rem;
+            line-height: 1.8;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-spa"></i> EndoSense
+    </a>
+    
+    <button class="menu-toggle" id="mobile-menu-btn" type="button" aria-label="القائمة">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="symptoms.html">الأعراض</a></li>
+        <li><a href="lifestyle.html">الدعم ونمط الحياة</a></li>
+        <li><a href="myth.html" class="active">خرافة أم حقيقة</a></li>
+        <li><a href="quiz.html">اختبري معلوماتك</a></li>
+        <li><a href="resources.html">المصادر والأسئلة الشائعة</a></li>
+    </ul>
+</nav>
+
+<main style="max-width: 1100px; margin: 0 auto; padding: 1.5rem;">
+    <section style="text-align: center; margin-bottom: 3rem;">
+        <span style="background: var(--secondary, #F4E2ED); color: var(--primary-hover, #7B2850); font-weight: 800; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem;">
+            💡 تصحيح المفاهيم الشائعة
+        </span>
+        <h1 style="color: var(--primary, #9C3866); font-size: 2.2rem; margin-bottom: 0.8rem;">خرافة أم حقيقة؟</h1>
+        <p style="color: var(--text-muted, #7D5A6C); font-size: 1.05rem; max-width: 650px; margin: 0 auto;">
+            اضغطي على زر "اكتشفي الحقيقة" لمعرفة الحقيقة الطبية خلف كل خرافة.
+        </p>
+    </section>
+
+    <!-- شبكة البطاقات القابلة للقلب -->
+    <section class="myths-grid">
+        
+        <!-- بطاقة 1 -->
+        <div class="flip-card" id="card-1">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div>
+                        <span class="card-tag"><i class="fa-solid fa-circle-xmark"></i> خرافة شائعة</span>
+                        <h2 class="myth-title">"ألم الدورة الشهرية الشديد أمر طبيعي وتختبره كل النساء وعلى المرأة تحمّله."</h2>
+                    </div>
+                    <button type="button" class="discover-btn" onclick="toggleCard('card-1')">
+                        <span>اكتشفي الحقيقة</span> <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="flip-card-back">
+                    <div>
+                        <div class="fact-title"><i class="fa-solid fa-circle-check"></i> الحقيقة الطبية</div>
+                        <p class="fact-desc">الألم المعيق للأنشطة اليومية أو الذي لا يستجيب للمسكنات العادية ليس طبيعياً إطلاقاً، بل يعد العرض الأول الذي يستوجب الفحص الطبي للكشف عن البطانة المهاجرة.</p>
+                    </div>
+                    <button type="button" class="back-btn" onclick="toggleCard('card-1')">
+                        <i class="fa-solid fa-arrow-right"></i> <span>العودة للخرافة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة 2 -->
+        <div class="flip-card" id="card-2">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div>
+                        <span class="card-tag"><i class="fa-solid fa-circle-xmark"></i> خرافة شائعة</span>
+                        <h2 class="myth-title">"الحمل يُعتبر العلاج النهائي والجذري لمرض بطانة الرحم المهاجرة."</h2>
+                    </div>
+                    <button type="button" class="discover-btn" onclick="toggleCard('card-2')">
+                        <span>اكتشفي الحقيقة</span> <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="flip-card-back">
+                    <div>
+                        <div class="fact-title"><i class="fa-solid fa-circle-check"></i> الحقيقة الطبية</div>
+                        <p class="fact-desc">الحمل قد يهدئ الأعراض مؤقتاً بسبب ارتفاع هرمون البروجسترون وانقطاع الطمث، ولكنه ليس علاجاً نهائياً وغالباً ما تعود الأعراض بعد الولادة وانقضاء فترة الرضاعة.</p>
+                    </div>
+                    <button type="button" class="back-btn" onclick="toggleCard('card-2')">
+                        <i class="fa-solid fa-arrow-right"></i> <span>العودة للخرافة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة 3 -->
+        <div class="flip-card" id="card-3">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div>
+                        <span class="card-tag"><i class="fa-solid fa-circle-xmark"></i> خرافة شائعة</span>
+                        <h2 class="myth-title">"بطانة الرحم المهاجرة تسبب العقم المحتوم وعدم القدرة على الإنجاب."</h2>
+                    </div>
+                    <button type="button" class="discover-btn" onclick="toggleCard('card-3')">
+                        <span>اكتشفي الحقيقة</span> <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="flip-card-back">
+                    <div>
+                        <div class="fact-title"><i class="fa-solid fa-circle-check"></i> الحقيقة الطبية</div>
+                        <p class="fact-desc">رغم أنها قد تؤثر على الخصوبة لدى بعض السيدات، إلا أن غالبية المصابات يستطعن الإنجاب بشكل طبيعي أو باستخدام العلاجات الطبية وتقنيات الدعم المتاحة.</p>
+                    </div>
+                    <button type="button" class="back-btn" onclick="toggleCard('card-3')">
+                        <i class="fa-solid fa-arrow-right"></i> <span>العودة للخرافة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة 4 -->
+        <div class="flip-card" id="card-4">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div>
+                        <span class="card-tag"><i class="fa-solid fa-circle-xmark"></i> خرافة شائعة</span>
+                        <h2 class="myth-title">"عملية استئصال الرحم هي الحل القطعي والوحيد للتخلص من المرض."</h2>
+                    </div>
+                    <button type="button" class="discover-btn" onclick="toggleCard('card-4')">
+                        <span>اكتشفي الحقيقة</span> <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="flip-card-back">
+                    <div>
+                        <div class="fact-title"><i class="fa-solid fa-circle-check"></i> الحقيقة الطبية</div>
+                        <p class="fact-desc">استئصال الرحم ليس علاجاً شافياً دائماً لأن الأنسجة المهاجرة تنمو خارج الرحم (على المبيضين أو الأمعاء)، والعلاج الأمثل هو إزالة البؤر المهاجرة نفسها.</p>
+                    </div>
+                    <button type="button" class="back-btn" onclick="toggleCard('card-4')">
+                        <i class="fa-solid fa-arrow-right"></i> <span>العودة للخرافة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة 5 -->
+        <div class="flip-card" id="card-5">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div>
+                        <span class="card-tag"><i class="fa-solid fa-circle-xmark"></i> خرافة شائعة</span>
+                        <h2 class="myth-title">"المرض يصيب السيدات في سن الثلاثين أو بعد الزواج فقط."</h2>
+                    </div>
+                    <button type="button" class="discover-btn" onclick="toggleCard('card-5')">
+                        <span>اكتشفي الحقيقة</span> <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="flip-card-back">
+                    <div>
+                        <div class="fact-title"><i class="fa-solid fa-circle-check"></i> الحقيقة الطبية</div>
+                        <p class="fact-desc">بطانة الرحم المهاجرة يمكن أن تصيب الفتيات والنساء في أي مرحلة عمرية ابتداءً من الدورة الشهرية الأولى وحتى سن الأمل (انقطاع الطمث).</p>
+                    </div>
+                    <button type="button" class="back-btn" onclick="toggleCard('card-5')">
+                        <i class="fa-solid fa-arrow-right"></i> <span>العودة للخرافة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة 6 -->
+        <div class="flip-card" id="card-6">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div>
+                        <span class="card-tag"><i class="fa-solid fa-circle-xmark"></i> خرافة شائعة</span>
+                        <h2 class="myth-title">"الفحص بالسيل السليم (السونار العادي) ينفي تماماً وجود المرض."</h2>
+                    </div>
+                    <button type="button" class="discover-btn" onclick="toggleCard('card-6')">
+                        <span>اكتشفي الحقيقة</span> <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="flip-card-back">
+                    <div>
+                        <div class="fact-title"><i class="fa-solid fa-circle-check"></i> الحقيقة الطبية</div>
+                        <p class="fact-desc">السونار السطحي العادي قد لا يظهر البؤر الصغيرة أو الالتصاقات البسيطة، ويتطلب التشخيص الدقيق سوناراً متعدداً أو رنيناً مغناطيسياً أو منظاراً استكشافياً.</p>
+                    </div>
+                    <button type="button" class="back-btn" onclick="toggleCard('card-6')">
+                        <i class="fa-solid fa-arrow-right"></i> <span>العودة للخرافة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة 7 -->
+        <div class="flip-card" id="card-7">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div>
+                        <span class="card-tag"><i class="fa-solid fa-circle-xmark"></i> خرافة شائعة</span>
+                        <h2 class="myth-title">"شدة الألم تعكس دائماً مدى انتشار المرض وحجم البؤر المهاجرة."</h2>
+                    </div>
+                    <button type="button" class="discover-btn" onclick="toggleCard('card-7')">
+                        <span>اكتشفي الحقيقة</span> <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="flip-card-back">
+                    <div>
+                        <div class="fact-title"><i class="fa-solid fa-circle-check"></i> الحقيقة الطبية</div>
+                        <p class="fact-desc">لا توجد علاقة مباشرة دائماً بين شدة الألم وحجم الانتشار؛ فقد تعاني امرأة من ألم حاد جداً بوجود بؤرة صغيرة، بينما قد لا تشعر أخرى بألم رغم انتشار المرض.</p>
+                    </div>
+                    <button type="button" class="back-btn" onclick="toggleCard('card-7')">
+                        <i class="fa-solid fa-arrow-right"></i> <span>العودة للخرافة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة 8 -->
+        <div class="flip-card" id="card-8">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div>
+                        <span class="card-tag"><i class="fa-solid fa-circle-xmark"></i> خرافة شائعة</span>
+                        <h2 class="myth-title">"مرض بطانة الرحم المهاجرة هو نوع من أنواع الأورام السرطانية."</h2>
+                    </div>
+                    <button type="button" class="discover-btn" onclick="toggleCard('card-8')">
+                        <span>اكتشفي الحقيقة</span> <i class="fa-solid fa-rotate"></i>
+                    </button>
+                </div>
+                <div class="flip-card-back">
+                    <div>
+                        <div class="fact-title"><i class="fa-solid fa-circle-check"></i> الحقيقة الطبية</div>
+                        <p class="fact-desc">بطانة الرحم المهاجرة مرض حميد تماماً وليس أوراماً خبيثة أو سرطانية، وإن كانت طريقة نمو الأنسجة وانتشارها تتطلب متابعة حثيثة ورعاية طبية مستمرة.</p>
+                    </div>
+                    <button type="button" class="back-btn" onclick="toggleCard('card-8')">
+                        <i class="fa-solid fa-arrow-right"></i> <span>العودة للخرافة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<footer style="margin-top: 4rem; text-align: center; padding: 2rem 0; border-top: 1px solid #E5E7EB;">
+    <p>جميع الحقوق محفوظة &copy; 2026 - مشروع EndoSense</p>
+</footer>
+
+<script>
+    // دالة قلب البطاقة عند الضغط على الزر فقط
+    function toggleCard(cardId) {
+        var card = document.getElementById(cardId);
+        if (card) {
+            card.classList.toggle('flipped');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('nav-menu');
+        if (btn && menu) {
+            btn.onclick = function(e) {
+                e.stopPropagation();
+                menu.classList.toggle('open');
+                btn.innerHTML = menu.classList.contains('open') ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+            };
+            document.onclick = function(e) {
+                if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.remove('open');
+                    btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            };
+        }
+    });
+</script>
+<script src="main.js"></script>
+</body>
+</html>

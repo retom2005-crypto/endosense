@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EndoSense | المصادر والأسئلة الشائعة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        :root {
+            --primary: #9C3866;
+            --primary-hover: #7B2850;
+            --secondary: #F4E2ED;
+            --accent: #C2487C;
+            --bg-light: #FAF5FF;
+            --text-color: #3A1F2D;
+            --text-muted: #7D5A6C;
+            --border-color: #F3E8FF;
+        }
+
+        body {
+            background-color: #FBF2FA;
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* الكارد الرئيسي الفاخر لمجموعة المصادر */
+        .main-sources-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(156, 56, 102, 0.05);
+            max-width: 1000px;
+            margin: 0 auto 3.5rem auto;
+            position: relative;
+        }
+
+        /* كروت المصادر الداخلية */
+        .source-sub-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: right;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .source-sub-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(156, 56, 102, 0.08);
+            border-color: var(--secondary);
+            background: #ffffff;
+        }
+
+        /* فاصل زخرفي فخم بين الأقسام */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 800px;
+            margin: 3.5rem auto;
+            position: relative;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--secondary), transparent);
+        }
+
+        .divider-icon {
+            background: #ffffff;
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            margin: 0 15px;
+        }
+
+        /* تصميم كروت الأسئلة الموحد والحديث لجميع الأسئلة الـ 6 */
+        .faq-item {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 20px;
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(156, 56, 102, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.3rem 1.6rem;
+            background: #ffffff;
+            border: none;
+            text-align: right;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            outline: none;
+            font-family: inherit;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+            background-color: var(--bg-light);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+            padding: 0 1.6rem;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.8;
+            background: var(--bg-light);
+        }
+
+        .faq-item.active {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(156, 56, 102, 0.1);
+        }
+
+        .faq-item.active .faq-question {
+            background-color: var(--bg-light);
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 1rem 1.6rem 1.6rem 1.6rem;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .ref-link {
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-spa"></i> EndoSense
+    </a>
+    
+    <button class="menu-toggle" id="mobile-menu-btn" type="button" aria-label="القائمة">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="symptoms.html">الأعراض</a></li>
+        <li><a href="lifestyle.html">الدعم ونمط الحياة</a></li>
+        <li><a href="myth.html">خرافة أم حقيقة</a></li>
+        <li><a href="quiz.html">اختبري معلوماتك</a></li>
+        <li><a href="resources.html" class="active">المصادر والأسئلة الشائعة</a></li>
+    </ul>
+</nav>
+
+<main style="padding: 0 1rem;">
+    <!-- رأس الصفحة -->
+    <section style="text-align: center; max-width: 800px; margin: 2.5rem auto 3rem auto;">
+        <span style="background: var(--secondary); color: var(--primary-hover); font-weight: 800; padding: 8px 20px; border-radius: 30px; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem;">
+            📚 مراجع علمية وإجابات للأسئلة الشائعة
+        </span>
+        <h1 style="color: var(--primary); font-size: 2.2rem; font-weight: 800; margin-bottom: 0.8rem;">المصادر والأسئلة الشائعة</h1>
+        <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.8;">
+            استكشفي المراجع الطبية المعتمدة التي بُنيت عليها منصتنا، وتصفحي الإجابات عن أكثر الأسئلة شيوعًا حول بطانة الرحم المهاجرة.
+        </p>
+    </section>
+
+    <!-- 1️⃣ كارد المراجع والمصادر الطبية الكبير والجامع -->
+    <section class="main-sources-card">
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+            <h2 style="color: var(--primary-hover); font-size: 1.7rem; font-weight: 800; margin-bottom: 0.5rem;">
+                <i class="fa-solid fa-book-bookmark" style="margin-left: 8px; color: var(--primary);"></i> المصادر والمراجع الطبية
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.98rem;">المحتوى موثق بناءً على إرشادات وتوصيات الهيئات الصحية العالمية:</p>
+        </div>
+
+        <!-- الكروت الثلاثة الفرعية -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin-bottom: 2.5rem;">
+            
+            <div class="source-sub-card">
+                <div>
+                    <div style="font-size: 2.2rem; color: var(--primary); margin-bottom: 0.8rem;"><i class="fa-solid fa-file-medical"></i></div>
+                    <h3 style="margin-bottom: 0.6rem; color: var(--text-color); font-size: 1.15rem; font-weight: 700;">إرشادات NICE الطبية</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                        المعهد الوطني للتميز في الصحة والرعاية (NICE) - التوصيات التشخيصية والعلاجية لبطانة الرحم المهاجرة.
+                    </p>
+                </div>
+                <a href="https://www.nice.org.uk" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px;">
+                    زيارة المصدر الرسمي <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem;"></i>
+                </a>
+            </div>
+
+            <div class="source-sub-card">
+                <div>
+                    <div style="font-size: 2.2rem; color: var(--accent); margin-bottom: 0.8rem;"><i class="fa-solid fa-hospital-user"></i></div>
+                    <h3 style="margin-bottom: 0.6rem; color: var(--text-color); font-size: 1.15rem; font-weight: 700;">منظمة الصحة العالمية (WHO)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                        التقارير والمؤشرات العالمية حول انتشار بطانة الرحم المهاجرة وتأثيرها على الصحة النفسية والجسدية للنساء.
+                    </p>
+                </div>
+                <a href="https://www.who.int" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 700; text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px;">
+                    زيارة المصدر الرسمي <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem;"></i>
+                </a>
+            </div>
+
+            <div class="source-sub-card">
+                <div>
+                    <div style="font-size: 2.2rem; color: var(--primary-hover); margin-bottom: 0.8rem;"><i class="fa-solid fa-notes-medical"></i></div>
+                    <h3 style="margin-bottom: 0.6rem; color: var(--text-color); font-size: 1.15rem; font-weight: 700;">الجمعية الأمريكية للطب التناسلي</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                        الأوراق العلمية والدراسات الخاصة بالخصوبة وعلاقتها ببطانة الرحم المهاجرة وسبل التعامل معها.
+                    </p>
+                </div>
+                <a href="https://www.asrm.org" target="_blank" rel="noopener noreferrer" style="color: var(--primary-hover); font-weight: 700; text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px;">
+                    زيارة المصدر الرسمي <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem;"></i>
+                </a>
+            </div>
+
+        </div>
+</section>
+        <!-- المراجع الأكاديمية -->
+         <section class="main-sources-card">
+        <!-- المراجع الأكاديمية ومصادر البحث مباشرة داخل الكارد الأبيض الكبير -->
+<div style="margin-top: 1.5rem;">
+   <h2 style="color: var(--primary); font-size: 1.3rem; font-weight: 800; margin-bottom: 1.2rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+    <i class="fa-solid fa-graduation-cap"></i> المصادر والمراجع العلمية
+</h2>
+</div>
+    <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem;">
+        
+        <!-- الشريط الأول - موف فاتح -->
+        <li style="font-size: 0.88rem; color: var(--text-color); line-height: 1.6; direction: ltr; text-align: left; background: #FAF2F7; padding: 1.2rem; border-radius: 16px; border-left: 5px solid var(--primary); border: 1px solid #F3E8FF; border-left-width: 5px;">
+            Becker, C. M., Bokor, A., Heikinheimo, O., Horne, A., Jansen, F., Kiesel, L., King, K., Kvaskoff, M., Nap, A., Petersen, K., Saridogan, E., Tomassetti, C., van Hanegem, N., Vulliemoz, N., & Vermeulen, N. (2022). ESHRE guideline: Endometriosis. <i>Human Reproduction Open</i>, 2022(2), hoac009. <a href="https://doi.org/10.1093/hropen/hoac009" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: bold; word-break: break-all;">https://doi.org/10.1093/hropen/hoac009</a>
+        </li>
+
+        <!-- الشريط الثاني - موف فاتح -->
+        <li style="font-size: 0.88rem; color: var(--text-color); line-height: 1.6; direction: ltr; text-align: left; background: #FAF2F7; padding: 1.2rem; border-radius: 16px; border-left: 5px solid var(--primary); border: 1px solid #F3E8FF; border-left-width: 5px;">
+            Sun, X., He, L., & Wang, S. (2025). Knowledge and awareness of endometriosis among women in Southwest China: A cross-sectional study. <i>BMC Women’s Health</i>, 25, 113. <a href="https://doi.org/10.1186/s12905-025-03635-0" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: bold; word-break: break-all;">https://doi.org/10.1186/s12905-025-03635-0</a>
+        </li>
+
+        <!-- الشريط الثالث - موف فاتح -->
+        <li style="font-size: 0.88rem; color: var(--text-color); line-height: 1.6; direction: ltr; text-align: left; background: #FAF2F7; padding: 1.2rem; border-radius: 16px; border-left: 5px solid var(--primary); border: 1px solid #F3E8FF; border-left-width: 5px;">
+            World Health Organization. (2025). <i>Endometriosis Fact Sheet</i>. <a href="https://www.who.int/news-room/fact-sheets/detail/endometriosis" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: bold; word-break: break-all;">https://www.who.int/news-room/fact-sheets/detail/endometriosis</a>
+        </li>
+
+    </ul>
+</div>
+    </section>
+
+    <!-- 2️⃣ الخط الزخرفي الفاصل بين الأقسام -->
+    <div class="section-divider">
+        <div class="divider-icon">
+            <i class="fa-solid fa-spa"></i>
+        </div>
+    </div>
+
+   
+<!-- 3️⃣ قسم الأسئلة الشائعة الكامل (6 أسئلة) -->
+    <section style="max-width: 850px; margin: 0 auto 4rem auto;">
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+            <h2 style="color: var(--primary-hover); font-size: 1.7rem; font-weight: 800; margin-bottom: 0.5rem;">
+                <i class="fa-solid fa-circle-question" style="margin-left: 8px; color: var(--accent);"></i> الأسئلة الشائعة
+            </h2>
+            <p style="color: var(--text-muted); font-size: 0.98rem;">إجابات سريعة ومبسطة لأبرز تساؤلاتكِ:</p>
+        </div>
+
+        <div id="faq-container">
+            <!-- 1 -->
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+                    <span>١- ما هي بطانة الرحم المهاجرة وما الأعراض التي قد ترتبط بها؟</span>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    حالة نمو أنسجة شبيبة ببطانة الرحم خارج الرحم (مثل المبيضين أو قناتي فالوب). من أبرز أعراضها: ألم الحوض المزمن، آلام شديدة أثناء الدورة، وألم عند الجماع أو أثناء التبول والتبول.
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+                    <span>٢- هل ألم الدورة الشديد طبيعي؟</span>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    الألم الشديد الذي يعوقكِ عن ممارسة حياتكِ اليومية أو لا يزول بمسكنات الألم العادية ليس أمرًا طبيعيًا، ويستدعي استشارة الطبيبة المختصة للتقييم.
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+                    <span>٣- هل بطانة الرحم المهاجرة تؤثر في الخصوبة؟</span>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    قد تؤثر لدى بعض الحالات بسبب حدوث التصاقات أو التهابات، لكن هذا لا يعني التسبب بالضرورة في العقم، وتوجد خيارات طبية عديدة تساعد على الإنجاب.
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+                    <span>٤- كيف يتم تشخيصها؟</span>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    يتم التشخيص من خلال تقييم الاعراض والتاريخ الطبي، الفحص السريري، التصوير بالموجات الصوتية (السونار) أو الرنين المغناطيسي (MRI)، والمنظار في بعض الحالات التأكيدية.
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+                    <span>٥- هل يوجد علاج لبطانة الرحم المهاجرة؟</span>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    تتنوع الخيارات العلاجية بين إدارة الأعراض، المسكنات الطبية، العلاجات الهرمونية لتخفيف حدة النسيج، وتغيير نمط الحياة، أو التدخل الجراحي بحسب كل حالة.
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+                    <span>٦- متى يجب مراجعة الطبيبة؟</span>
+                    <i class="fa-solid fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-answer">
+                    ينصح بالمراجعة في حال وجود ألم غير معتاد يزداد مع الوقت، أو آلام حادة تمنعكِ من أداء المهام اليومية، أو عند مواجهة صعوبات وتأخر في الحمل.
+                </div>
+            </div>
+        </div>
+    </section>
+
+<footer style="margin-top: 4rem; text-align: center; padding: 2rem 0; border-top: 1px solid #E5E7EB;">
+    <p>جميع الحقوق محفوظة &copy; 2026 - مشروع EndoSense</p>
+</footer>
+
+<script>
+    function toggleFaq(btn) {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('active');
+        
+        // إغلاق باقي الأسئلة عند فتح سؤال جديد
+        document.querySelectorAll('.faq-item').forEach(el => {
+            el.classList.remove('active');
+            const button = el.querySelector('.faq-question');
+            if(button) button.setAttribute('aria-expanded', 'false');
+        });
+
+        // فتح السؤال المحدد إذا لم يكن مفتوحاً
+        if (!isOpen) {
+            item.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('nav-menu');
+        if (btn && menu) {
+            btn.onclick = function(e) {
+                e.stopPropagation();
+                menu.classList.toggle('open');
+                btn.innerHTML = menu.classList.contains('open') ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+            };
+            document.onclick = function(e) {
+                if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.remove('open');
+                    btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            };
+        }
+    });
+</script>
+
+<script src="main.js"></script>
+</body>
+</html>

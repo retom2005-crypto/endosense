@@ -1,0 +1,40 @@
+:root {
+    --primary: #9C3866;
+    --primary-hover: #7B2850;
+    --secondary: #F4E2ED;
+    --secondary-light: #FBEFF6;
+    --bg-color: #FAF0F5;
+    --card-bg: #FFFFFF;
+    --text-color: #3A1F2D;
+    --text-muted: #7D5A6C;
+    --accent: #C2487C;
+    --border-color: #E8C8DC;
+    --shadow-sm: 0 4px 15px rgba(156, 56, 102, 0.08);
+    --shadow-md: 0 8px 25px rgba(156, 56, 102, 0.15);
+    --radius-md: 16px;
+    --radius-full: 9999px;
+    --transition: all 0.3s ease;
+
+    /* ألوان وقيم زر المنيو الموحدة */
+    --menu-btn-bg: #FAF5FF;
+    --menu-btn-border: #F3E8FF;
+    --menu-active-bg: #FAF0F7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    direction: rtl;
+    line-height: 1.6;
+    padding-top: 100px !important;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}

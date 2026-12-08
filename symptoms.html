@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EndoSense | الأعراض واختبار التقييم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        .decorative-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 4rem auto;
+            max-width: 800px;
+        }
+        .decorative-divider .line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary, #9C3866), transparent);
+        }
+        .decorative-divider .flower-icon {
+            color: var(--primary, #9C3866);
+            font-size: 1.4rem;
+            background: #FAF5FF;
+            padding: 8px 14px;
+            border-radius: 50px;
+            border: 1px solid #F3E8FF;
+            box-shadow: 0 2px 8px rgba(156, 56, 102, 0.15);
+        }
+
+        .quiz-container-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-sm, 0 4px 12px rgba(0,0,0,0.05));
+            border: 1px solid #F3E8FF;
+        }
+        .quiz-progress-text {
+            color: var(--primary, #9C3866);
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            text-align: right;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #F3E8FF;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary, #9C3866);
+            width: 16.66%;
+            transition: width 0.3s ease;
+        }
+        .q-title {
+            color: #3A1F2D;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .opt-btn {
+            background: #FAF5FF;
+            border: 1px solid #F3E8FF;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            color: #3A1F2D;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: inherit;
+        }
+        .opt-btn:hover {
+            border-color: var(--primary, #9C3866);
+            background: #F3E8FF;
+            transform: translateY(-2px);
+        }
+
+        .symptom-detail-card {
+            background: white;
+            border-radius: 18px;
+            padding: 1.8rem;
+            border: 1px solid #F3E8FF;
+            box-shadow: var(--shadow-sm, 0 4px 12px rgba(0,0,0,0.05));
+            transition: transform 0.3s ease;
+        }
+        .symptom-detail-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .nice-guidelines-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            text-align: right;
+            color: #1E40AF;
+        }
+        .nice-guidelines-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nice-guidelines-box p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #1E3A8A;
+        }
+
+        .disclaimer-box {
+            background: #FFFBEB;
+            border: 1px solid #FCD34D;
+            border-radius: 12px;
+            padding: 1rem;
+            color: #92400E;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1.5rem;
+            text-align: right;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-spa"></i> EndoSense
+    </a>
+    
+    <button class="menu-toggle" id="mobile-menu-btn" type="button" aria-label="القائمة">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="symptoms.html" class="active">الأعراض</a></li>
+        <li><a href="lifestyle.html">الدعم ونمط الحياة</a></li>
+        <li><a href="myth.html">خرافة أم حقيقة</a></li>
+        <li><a href="quiz.html">اختبري معلوماتك</a></li>
+        <li><a href="resources.html">المصادر والأسئلة الشائعة</a></li>
+    </ul>
+</nav>
+
+<main style="max-width: 1000px; margin: 0 auto; padding: 1rem;">
+    <section style="text-align: center; margin-bottom: 2.5rem;">
+        <span style="background: var(--secondary, #F4E2ED); color: var(--primary-hover, #7B2850); font-weight: 800; padding: 6px 16px; border-radius: 20px; font-size: 0.9rem; display: inline-block; margin-bottom: 1rem;">
+            🩺 تقييم وتفصيل الأعراض
+        </span>
+        <h1 style="color: var(--primary, #9C3866); font-size: 2.2rem; margin-bottom: 0.8rem;">فهم الأعراض واختبار التقييم الأولي</h1>
+        <p style="color: var(--text-muted, #7D5A6C); font-size: 1.05rem; max-width: 650px; margin: 0 auto;">
+            أجيبي عن الأسئلة التالية لتقييم مؤشراتكِ أولياً، ثم استكشفي التفاصيل الطبية الموضحة للأعراض في الأسفل.
+        </p>
+    </section>
+
+    <!-- اختبار الأعراض -->
+    <section class="quiz-container-box">
+        <div id="quiz-question-box">
+            <div class="quiz-progress-text" id="q-progress-text">الأسئلة 1 من 6</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <h2 class="q-title" id="q-title-text">...</h2>
+
+            <div class="options-group" id="options-group"></div>
+        </div>
+
+        <div id="quiz-result-box" class="hidden" style="text-align: right;">
+            <h3 style="color: #7B2850; font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+                💗 ماذا تعني إجاباتك؟
+            </h3>
+            
+            <div id="result-desc-content" style="background: #FAF5FF; border-radius: 16px; padding: 1.5rem; border: 1px solid #F3E8FF; line-height: 1.8; color: #4B5563;"></div>
+
+            <div class="disclaimer-box">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.2rem;"></i>
+                <div>
+                    <strong>تنبيه:</strong> هذه الأداة للتوعية فقط ولا تستخدم لتشخيص بطانة الرحم المهاجرة.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفاصل الزخرفي -->
+    <div class="decorative-divider">
+        <div class="line"></div>
+        <div class="flower-icon"><i class="fa-solid fa-spa"></i></div>
+        <div class="line"></div>
+    </div>
+
+    <!-- تفصيل أهم الأعراض -->
+    <section>
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+            <h2 style="color: var(--primary, #9C3866); font-size: 1.8rem; margin-bottom: 0.5rem;">
+                أهم الأعراض
+            </h2>
+            <p style="color: var(--text-muted, #7D5A6C); font-size: 1rem;">
+                تفاصيل ومؤشرات الأعراض الأكثر شيوعاً والمرتبطة ببطانة الرحم المهاجرة:
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px;">
+            <div class="symptom-detail-card">
+                <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.6rem;">ألم شديد أثناء الدورة الشهرية</h3>
+                <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7; margin: 0;">
+                    ألم قد يكون شديدًا لدرجة يؤثر على الأنشطة اليومية.
+                </p>
+            </div>
+
+            <div class="symptom-detail-card">
+                <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.6rem;">ألم مزمن في الحوض</h3>
+                <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7; margin: 0;">
+                    ألم متكرر أو مستمر في أسفل البطن أو منطقة الحوض.
+                </p>
+            </div>
+
+            <div class="symptom-detail-card">
+                <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.6rem;">ألم أثناء أو بعد العلاقة الزوجية</h3>
+                <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7; margin: 0;">
+                    خصوصًا الألم العميق في منطقة الحوض.
+                </p>
+            </div>
+
+            <div class="symptom-detail-card">
+                <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.6rem;">ألم أثناء التبرز أو التبول</h3>
+                <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7; margin: 0;">
+                    وقد يزداد الألم أثناء فترة الدورة الشهرية.
+                </p>
+            </div>
+
+            <div class="symptom-detail-card">
+                <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.6rem;">غزارة أو طول فترة الدورة</h3>
+                <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7; margin: 0;">
+                    نزيف أكثر من المعتاد أو استمرار الدورة لفترة أطول.
+                </p>
+            </div>
+
+            <div class="symptom-detail-card">
+                <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.6rem;">صعوبة حدوث الحمل</h3>
+                <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7; margin: 0;">
+                    قد ترتبط بطانة الرحم المهاجرة بصعوبة الحمل لدى بعض النساء.
+                </p>
+            </div>
+
+            <div class="symptom-detail-card">
+                <h3 style="color: var(--text-color, #3A1F2D); font-size: 1.2rem; margin-bottom: 0.6rem;">التعب والانتفاخ والغثيان</h3>
+                <p style="color: var(--text-muted, #7D5A6C); font-size: 0.95rem; line-height: 1.7; margin: 0;">
+                    قد تعاني بعض النساء من هذه الأعراض إلى جانب الألم.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- إرشادات NICE -->
+    <div class="nice-guidelines-box">
+        <h4><i class="fa-solid fa-circle-check"></i> استناداً إلى الإرشادات الطبية المعتمدة (NICE Guidelines)</h4>
+        <p>تستند هذه التقييمات والأعراض إلى إرشادات التشخيص والإدارة الصادرة عن المعهد الوطني للتميز في الصحة والعناية (<strong>NICE – Endometriosis: Diagnosis and Management</strong>)، والتي تؤكد على عدم استبعاد الإصابة بمجرد سلبية الفحوصات الأولية ومراعاة التاريخ المرضي للأعراض المتعددة.</p>
+    </div>
+</main>
+
+<footer style="margin-top: 4rem; text-align: center; padding: 2rem 0; border-top: 1px solid #E5E7EB;">
+    <p>جميع الحقوق محفوظة &copy; 2026 - مشروع EndoSense</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.getElementById('mobile-menu-btn');
+        var menu = document.getElementById('nav-menu');
+        if (btn && menu) {
+            btn.onclick = function(e) {
+                e.stopPropagation();
+                menu.classList.toggle('open');
+                btn.innerHTML = menu.classList.contains('open') ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+            };
+            document.onclick = function(e) {
+                if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                    menu.classList.remove('open');
+                    btn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            };
+        }
+    });
+
+    (function() {
+        var questions = [
+            {
+                q: "السؤال 1: هل تعانين من ألم شديد أثناء الدورة الشهرية؟",
+                opts: ["نعم", "لا"]
+            },
+            {
+                q: "السؤال 2: هل تؤثر ألم الدورة على حياتك اليومية، مثل الدراسة أو العمل أو ممارسة أنشطتك المعتادة؟",
+                opts: ["نعم", "لا"]
+            },
+            {
+                q: "السؤال 3: هل تعانين من ألم في منطقة الحوض يستمر خارج فترة الدورة الشهرية؟",
+                opts: ["نعم", "لا"]
+            },
+            {
+                q: "السؤال 4: هل تشعرين بألم أثناء العلاقة الزوجية؟",
+                opts: ["نعم", "لا", "أفضل عدم الإجابة"]
+            },
+            {
+                q: "السؤال 5: هل تعانين من أعراض مرتبطة بالأمعاء، خاصة أثناء فترة الدورة؟",
+                opts: ["نعم", "لا"]
+            },
+            {
+                q: "السؤال 6: هل واجهتِ صعوبة في حدوث الحمل؟",
+                opts: ["نعم", "لا", "لا ينطبق"]
+            }
+        ];
+
+        var currQ = 0;
+        var yesCount = 0;
+
+        function renderSymptomQ() {
+            var qData = questions[currQ];
+            document.getElementById('q-progress-text').innerText = 'السؤال ' + (currQ + 1) + ' من ' + questions.length;
+            document.getElementById('q-title-text').innerText = qData.q;
+            
+            var percent = ((currQ + 1) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = percent + '%';
+
+            var optsBox = document.getElementById('options-group');
+            optsBox.innerHTML = '';
+
+            for (var i = 0; i < qData.opts.length; i++) {
+                (function(optText) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'opt-btn';
+                    btn.innerHTML = '<span>' + optText + '</span> <i class="fa-regular fa-circle"></i>';
+                    btn.onclick = function() {
+                        if(optText === "نعم") {
+                            yesCount++;
+                        }
+                        currQ++;
+                        if(currQ < questions.length) {
+                            renderSymptomQ();
+                        } else {
+                            showSymptomResult();
+                        }
+                    };
+                    optsBox.appendChild(btn);
+                })(qData.opts[i]);
+            }
+        }
+
+        function showSymptomResult() {
+            document.getElementById('quiz-question-box').className = 'hidden';
+            var resBox = document.getElementById('quiz-result-box');
+            resBox.classList.remove('hidden');
+
+            var descContainer = document.getElementById('result-desc-content');
+
+            if (yesCount >= 2) {
+                descContainer.innerHTML = 
+                    '<p style="font-size: 1.05rem; font-weight: 700; color: #7B2850; margin-bottom: 0.5rem;">ذكرتِ عدة أعراض قد ترتبط ببطانة الرحم المهاجرة.</p>' +
+                    '<p>إذا كانت هذه الأعراض شديدة أو مستمرة أو تؤثر في حياتك اليومية، فقد يكون من المفيد مناقشتها مع طبيبة أو مختصة صحية لإجراء التقييم المناسب.</p>';
+            } else {
+                descContainer.innerHTML = 
+                    '<p style="font-size: 1.05rem; font-weight: 700; color: #3A1F2D; margin-bottom: 0.5rem;">لم تذكري عددًا كبيرًا من الأعراض المرتبطة ببطانة الرحم المهاجرة.</p>' +
+                    '<p>ومع ذلك، لا يمكن لهذه الأداة تأكيد أو استبعاد الإصابة، وإذا كان لديكِ ألم مستمر أو أعراض تثير قلقك، فمن الأفضل مناقشتها مع مختصة صحية.</p>';
+            }
+        }
+
+        window.onload = function() {
+            renderSymptomQ();
+        };
+    })();
+</script>
+<script src="main.js"></script>
+</body>
+</html>

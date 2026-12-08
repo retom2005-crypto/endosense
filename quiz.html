@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EndoSense | اختبري معلوماتك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           لوحة الألوان الأساسية
+           ========================================== */
+        :root {
+            --bg-body: #FBF2FA;          /* خلفية الصفحة الفاتحة */
+            --text-main: #2D1537;        /* لون النصوص الأساسي */
+            --text-sub: #6B7280;         /* لون النصوص الفرعية */
+            --primary-color: #A34873;    /* لون النص العنابي/الوردي */
+            --primary-hover: #88375E;    /* لون الزر عند التأشير */
+            --secondary-color: #A34873;  /* اللون الثانوي */
+            --card-bg: #ffffff;          /* خلفية الكروت */
+            --border-color: #F4E2EF;     /* لون الحدود الناعمة */
+            --option-bg: #FAF0F8;        /* خلفية أزرار الخيارات */
+            --option-hover-bg: #F4E2EF;  /* خلفية الخيار عند التمرير */
+            
+            /* ألوان المنيو من الصورة */
+            --menu-btn-bg: #FDF5FA;
+            --menu-btn-border: #A34873;
+            --menu-active-bg: #FAF0F7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: block;
+            min-height: 100vh;
+        }
+
+        /* Navbar Design */
+        .navbar {
+            background: #ffffff;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* زر المنيو المربع في جهة اليسار */
+        .menu-toggle {
+            display: none;
+            background: var(--menu-btn-bg);
+            border: 1.5px solid var(--menu-btn-border);
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            color: var(--primary-color);
+            cursor: pointer;
+            z-index: 1002;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        /* تأثير البوردر البنفسجي/العنابي عند ضغط/تفعيل زر المنيو */
+        .menu-toggle:focus,
+        .menu-toggle.is-active {
+            border: 2.5px solid var(--primary-color) !important;
+            box-shadow: 0 0 0 3px rgba(163, 72, 115, 0.15);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        /* القائمة المنسدلة تبدأ من أسفل النافبار مباشرة بدون تغطية الصفحة كاملة */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                width: 100%;
+                height: auto;
+                background: #ffffff;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: stretch;
+                padding: 1rem 1.5rem;
+                gap: 0.4rem;
+                z-index: 999;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+                border-bottom: 1px solid var(--border-color);
+                
+                /* حركة النزول الانسيابية من أسفل الهيدر */
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                visibility: hidden;
+                transition: max-height 0.35s ease-in-out, opacity 0.25s ease-in-out, visibility 0.25s ease-in-out;
+            }
+
+            .nav-links.active {
+                max-height: 400px;
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.85rem 1.2rem;
+                border-radius: 12px;
+                color: var(--text-main);
+                font-size: 1rem;
+                font-weight: 700;
+                text-align: right;
+            }
+
+            .nav-links a.active {
+                background: var(--menu-active-bg);
+                color: var(--primary-color);
+            }
+        }
+
+        /* Container */
+        .main-container {
+            max-width: 750px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .page-intro {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Card */
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--secondary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-number {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: right;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-title {
+            color: var(--text-main);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            text-align: right;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-opt-btn {
+            background: var(--option-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            font-size: 1rem;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .quiz-opt-btn:hover {
+            border-color: var(--secondary-color);
+            background: var(--option-hover-bg);
+        }
+
+        .quiz-opt-btn.correct {
+            background: #DEF7EC !important;
+            border-color: #31C48D !important;
+            color: #03543F !important;
+            font-weight: 700;
+        }
+
+        .quiz-opt-btn.wrong {
+            background: #FDE8E8 !important;
+            border-color: #F98080 !important;
+            color: #9B1C1C !important;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Result View & Sharing Section */
+        .trophy {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-num {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 0.5rem 0 1.5rem;
+        }
+
+        .result-box {
+            background: var(--option-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .result-box h3 {
+            color: var(--text-main);
+            font-size: 1.25rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .result-box p {
+            color: var(--text-sub);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Optional Share Section */
+        .optional-share-box {
+            background: var(--card-bg);
+            border: 2px dashed var(--secondary-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .optional-share-box h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .optional-share-box p {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--text-sub);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Buttons & Actions */
+        .actions-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.85rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 280px;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.secondary {
+            background: var(--border-color);
+            color: var(--primary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .action-btn.secondary:hover {
+            background: var(--option-hover-bg);
+        }
+
+        /* Community Shared List */
+        .shared-posts-container {
+            margin-top: 2rem;
+            text-align: right;
+        }
+
+        .shared-post-item {
+            background: var(--option-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .shared-post-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .shared-post-item p {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar" id="nav-menu">
+        <!-- 1. اللوجو جهة اليمين -->
+        <a href="index.html" class="logo">
+            EndoSense <i class="fa-solid fa-spa"></i>
+        </a>
+
+        <!-- 2. المربع بزر المنيو في جهة اليسار -->
+        <button class="menu-toggle" id="menu-toggle-btn" aria-label="فتح القائمة">
+            <i class="fa-solid fa-bars" id="menu-icon"></i>
+        </button>
+
+        <!-- 3. روابط القائمة (تنسدل من تحت النافبار) -->
+        <ul class="nav-links" id="nav-links-container">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="symptoms.html">الأعراض</a></li>
+            <li><a href="lifestyle.html">الدعم ونمط الحياة</a></li>
+            <li><a href="myth.html">خرافة أم حقيقة</a></li>
+            <li><a href="quiz.html" class="active">اختبري معلوماتك</a></li>
+            <li><a href="resources.html">المصادر والأسئلة الشائعة</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <p class="page-intro">
+            اختبري معلوماتك من خلال 8 أسئلة قصيرة، واكتشفي ما يمكنك معرفته أكثر.
+        </p>
+
+        <div class="quiz-card">
+            
+            <!-- Question Section -->
+            <div id="quiz-question-section">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div id="q-count-text" class="question-number">السؤال 1 من 8</div>
+                <h2 id="q-title-text" class="question-title">جاري تحميل السؤال...</h2>
+                <div id="q-options-box" class="options-grid"></div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="quiz-result-section" class="hidden">
+                <div class="trophy">🏆</div>
+                <h2 style="color: var(--primary-color); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem;">نتيجة الاختبار</h2>
+                
+                <div id="final-score" class="score-num">0 / 8</div>
+
+                <!-- نص النتيجة وتوجيه المستخدم -->
+                <div class="result-box">
+                    <h3 id="res-title"></h3>
+                    <p id="res-desc"></p>
+                </div>
+
+                <!-- أزرار التنقل الرئيسية -->
+                <div class="actions-group">
+                    <a id="learn-more-btn" href="Explanation.html" class="action-btn hidden">
+                        الانتقال لمعرفة المزيد عن المرض 🌱
+                    </a>
+
+                    <button id="reload-quiz-btn" type="button" class="action-btn secondary">
+                        <i class="fa-solid fa-rotate-right"></i> إعادة الاختبار
+                    </button>
+                </div>
+
+                <!-- خيار اختيار مشاركة تجربة أو معلومة (اختياري) -->
+                <div id="optional-share-container" class="optional-share-box hidden">
+                    <h4><i class="fa-regular fa-comment-dots"></i> شاركي رسالة أو تجربة (اختياري)</h4>
+                    <p>هل تودين إبداء كلمة تشجيعية أو نصيحة للزائرات الأُخريات؟</p>
+                    
+                    <div class="form-group">
+                        <label for="user-name">الاسم أو اللقب (اختياري):</label>
+                        <input type="text" id="user-name" class="form-control" placeholder="مثال: محاربة الإندومتريوز / صديقة EndoSense">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-message">رسالتكِ أو تجاربك المفيدة:</label>
+                        <textarea id="user-message" class="form-control" placeholder="اكتبي نصيحة، رسالة دعم، أو معلومة أثارت اهتمامكِ..."></textarea>
+                    </div>
+
+                    <button type="button" id="submit-share-btn" class="action-btn" style="max-width: 100%; border-radius: 12px; font-size: 0.95rem;">
+                        <i class="fa-solid fa-paper-plane"></i> نشر الرسالة
+                    </button>
+                    
+                    <div id="share-success-msg" style="color: #31C48D; font-weight: 700; margin-top: 0.8rem; display: none;">
+                        ✓ تم نشر مشاركتكِ بنجاح، شكراً لدعمكِ!
+                    </div>
+
+                    <!-- الأفكار والمشاركات المنشورة -->
+                    <div id="shared-posts-list" class="shared-posts-container"></div>
+                </div>
+  
+               
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // برمجة فتح وإغلاق المنيو وتأثير البوردر
+            var toggleBtn = document.getElementById('menu-toggle-btn');
+            var navLinks = document.getElementById('nav-links-container');
+            var menuIcon = document.getElementById('menu-icon');
+
+            function toggleMenu() {
+                var isActive = navLinks.classList.toggle('active');
+                toggleBtn.classList.toggle('is-active', isActive);
+                
+                if (menuIcon) {
+                    menuIcon.className = isActive ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+                }
+            }
+
+            if (toggleBtn) {
+                toggleBtn.onclick = toggleMenu;
+            }
+
+            var quizData = [
+                {
+                    q: "ما هي بطانة الرحم المهاجرة (Endometriosis)؟",
+                    opts: [
+                        "نمو أنسجة مشابهة لبطانة الرحم خارج الرحم",
+                        "التهاب مؤقت في المعدة والأمعاء",
+                        "ضعف عام في عضلات الحوض فقط"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "هل ألم الدورة الشهرية الشديد جدًا يُعتبر أمرًا طبيعيًا دائمًا؟",
+                    opts: [
+                        "نعم، كل النساء يعانين من نفس مستوى الألم",
+                        "لا، الألم الشديد الذي يعوق الحياة اليومية يتطلب تقييمًا طبيًا",
+                        "نعم، بشرط تناول المسكنات فقط"
+                    ],
+                    ans: 1
+                },
+                {
+                    q: "أي من الأعراض التالية قد تكون مرتبطة ببطانة الرحم المهاجرة؟",
+                    opts: [
+                        "ألم الحوض المزمن وألم أثناء الجماع أو الإخراج",
+                        "تساقط الشعر الخفيف في الصيف فقط",
+                        "ارتفاع مفاجئ في ضغط الدم"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "هل تؤدي بطانة الرحم المهاجرة دائمًا إلى العقم التام؟",
+                    opts: [
+                        "نعم، تسبب العقم بنسبة 100%",
+                        "لا، العديد من المصابات يحملن بشكل طبيعي أو بمساعدة طبية",
+                        "لا علاقة لها بالخصوبة مطلقًا"
+                    ],
+                    ans: 1
+                },
+                {
+                    q: "ما هو معدل انتشار بطانة الرحم المهاجرة بين النساء عالميًا؟",
+                    opts: [
+                        "نحو 1 من كل 10 نساء (10%)",
+                        "نحو 1 من كل 100 امرأة (1%)",
+                        "أقل من 0.1%"
+                    ],
+                    ans: 0
+                },
+                {
+                    q: "كيف يتم التخفيف من أعراض المرض بأسلوب الحياة؟",
+                    opts: [
+                        "النوم لفترات طويلة جدًا فقط",
+                        "التغذية المتوازنة والرياضة المناسبة وتطبيق الحرارة الدافئة",
+                        "تجنب شرب الماء أثناء الدورة"
+                    ],
+                    ans: 1
+                },
+                {
+                    q: "هل يزول المرض تمامًا بمجرد تناول المسكنات العادية؟",
+                    opts: [
+                        "نعم، المسكنات تعالج جذر المشكلة",
+                        "لا، المسكنات تخفف الأعراض مؤقتًا ولا تعالج نسيج البطانة",
+                        "نعم، إذا تم أخذها بانتظام"
+                    ],
+                    ans: 1
+                },
+                {
+                    q: "ما هي الخطوة الأهم عند الشك بالإصابة ببطانة الرحم المهاجرة؟",
+                    opts: [
+                        "تجاهل الأعراض والانتظار",
+                        "استشارة طبيبة أو طبيب أخصائي نساء وولادة للتقييم",
+                        "استخدام الأعشاب فقط بدون استشارة"
+                    ],
+                    ans: 1
+                }
+            ];
+
+            var currIdx = 0;
+            var scoreCount = 0;
+
+            function loadCurrentQuestion() {
+                var currentQ = quizData[currIdx];
+                document.getElementById('q-count-text').innerText = 'السؤال ' + (currIdx + 1) + ' من ' + quizData.length;
+                document.getElementById('q-title-text').innerText = currentQ.q;
+                
+                var progressPercent = (currIdx / quizData.length) * 100;
+                document.getElementById('progress-fill').style.width = progressPercent + '%';
+
+                var optionsContainer = document.getElementById('q-options-box');
+                optionsContainer.innerHTML = '';
+
+                for (var i = 0; i < currentQ.opts.length; i++) {
+                    (function(index) {
+                        var btn = document.createElement('button');
+                        btn.className = 'quiz-opt-btn';
+                        btn.innerText = currentQ.opts[index];
+                        btn.onclick = function() { handleAnswerSelect(index, btn); };
+                        optionsContainer.appendChild(btn);
+                    })(i);
+                }
+            }
+
+            function handleAnswerSelect(selectedIdx, btnElement) {
+                var currentQ = quizData[currIdx];
+                var allButtons = document.querySelectorAll('.quiz-opt-btn');
+                
+                for (var i = 0; i < allButtons.length; i++) {
+                    allButtons[i].disabled = true;
+                }
+
+                if (selectedIdx === currentQ.ans) {
+                    btnElement.classList.add('correct');
+                    scoreCount++;
+                } else {
+                    btnElement.classList.add('wrong');
+                    if (allButtons[currentQ.ans]) {
+                        allButtons[currentQ.ans].classList.add('correct');
+                    }
+                }
+
+                setTimeout(function() {
+                    currIdx++;
+                    if (currIdx < quizData.length) {
+                        loadCurrentQuestion();
+                    } else {
+                        showFinalResults();
+                    }
+                }, 1000);
+            }
+
+            function showFinalResults() {
+                document.getElementById('quiz-question-section').className = 'hidden';
+                var resSection = document.getElementById('quiz-result-section');
+                resSection.className = '';
+
+                document.getElementById('final-score').innerText = scoreCount + ' / ' + quizData.length;
+
+                var titleEl = document.getElementById('res-title');
+                var descEl = document.getElementById('res-desc');
+                var learnBtn = document.getElementById('learn-more-btn');
+                var shareContainer = document.getElementById('optional-share-container');
+
+                shareContainer.classList.remove('hidden');
+
+                if (scoreCount <= 4) {
+                    titleEl.innerText = "لنتعلم أكثر! 🌱";
+                    descEl.innerText = "يبدو أن لديكِ بعض التساؤلات حول المرض. نقترح عليكِ الاطلاع على صفحة الشرح لمزيد من الوعي بالفحوصات والحلول.";
+                    learnBtn.classList.remove('hidden');
+                } else {
+                    titleEl.innerText = "ممتاز! معلوماتك رائعة 👏";
+                    descEl.innerText = "لديكِ وعي ممتاز بأعراض ومفاهيم بطانة الرحم المهاجرة. يسعدنا جداً مشاركتك لمعرفتك أو تجاربك لدعم الزائرات الأُخريات!";
+                    learnBtn.classList.add('hidden');
+                }
+            }
+
+            document.getElementById('submit-share-btn').onclick = function() {
+                var nameInput = document.getElementById('user-name').value.trim();
+                var msgInput = document.getElementById('user-message').value.trim();
+
+                if(!msgInput) {
+                    alert('يرجى كتابة الرسالة أو النصيحة أولاً لمشاركتها.');
+                    return;
+                }
+
+                var authorName = nameInput ? nameInput : 'زائرة من مجتمع EndoSense';
+                var postsContainer = document.getElementById('shared-posts-list');
+
+                var newPost = document.createElement('div');
+                newPost.className = 'shared-post-item';
+                newPost.innerHTML = '<strong>' + authorName + ':</strong><p>' + msgInput + '</p>';
+
+                postsContainer.appendChild(newPost);
+
+                document.getElementById('share-success-msg').style.display = 'block';
+                document.getElementById('user-message').value = '';
+                document.getElementById('user-name').value = '';
+
+                setTimeout(function() {
+                    document.getElementById('share-success-msg').style.display = 'none';
+                }, 3000);
+            };
+
+            document.getElementById('reload-quiz-btn').onclick = function() {
+                window.location.reload();
+            };
+
+            window.onload = function() {
+                loadCurrentQuestion();
+            };
+        })();
+    </script>
+</body>
+</html>
